@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE. | Watch Acquisition</title>
+  <meta name="description" content="View timepiece specifications and initiate private acquisition.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">core<span>.</span></a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gallery.html?category=men" class="nav-link" id="nav-men">Men</a>
+        <a href="gallery.html?category=women" class="nav-link" id="nav-women">Women</a>
+        <a href="gallery.html?category=kids" class="nav-link" id="nav-kids">Kids</a>
+        <a href="gallery.html?category=smart" class="nav-link" id="nav-smart">Smart Watches</a>
+        <a href="gallery.html?category=topsellers" class="nav-link" id="nav-topsellers">Top Sellers</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#faq" class="nav-link">Contact</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="nav-btn" id="searchTrigger" aria-label="Search Collection">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="https://wa.me/918639573693" target="_blank" class="nav-btn whatsapp-link" aria-label="Chat on WhatsApp">
+          <svg class="icon whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.458h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+        <button class="nav-btn mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="index.html">Home</a><span>/</span><a href="gallery.html">Watches</a><span>/</span><a href="#" id="breadcrumb-category">Category</a><span>/</span><span id="breadcrumb-product">Product</span>
+  </div>
+
+  <!-- Product Detail Page Layout -->
+  <main class="product-detail-layout" id="productLayout">
+    <!-- Visual Image Gallery Column 1 -->
+    <div class="product-image-gallery">
+      <div class="thumbnail-list" id="thumbnailList">
+        <!-- Rendered Dynamically -->
+      </div>
+      <div class="main-preview-container">
+        <img id="mainPreview" src="" alt="Timepiece Preview">
+      </div>
+    </div>
+
+    <!-- Product Details Column 2 -->
+    <div class="product-details-col">
+      <a href="#" class="brand-link" id="detailsBrand">Brand Name</a>
+      <h1 class="product-name-title" id="detailsTitle">Watch Model Title</h1>
+      
+      <div class="product-stars-row">
+        <span class="stars-display" id="detailsStars">★★★★★</span>
+        <span id="detailsRatingText">(0 customer ratings)</span>
+        <span>|</span>
+        <a href="#faq" class="reviews-link">Inquire Policy</a>
+      </div>
+      
+      <div class="price-display-block">
+        <span class="original-price-tag" id="detailsPrice">Rs. 0</span>
+        <p class="taxes-tag">Inclusive of all taxes &amp; fully insured packaging.</p>
+      </div>
+      
+      <!-- Bank / cashback Offers -->
+      <div class="offers-section">
+        <h3 class="offers-title">Offers Available</h3>
+        <div class="offers-grid" id="offersGrid">
+          <div class="offer-card">
+            <h4 class="offer-card-title">Cashback Offer</h4>
+            <p class="offer-card-text">Get up to Rs. 2,000 off on direct wire acquisitions.</p>
+          </div>
+          <div class="offer-card">
+            <h4 class="offer-card-title">Preferred Client</h4>
+            <p class="offer-card-text">Free bespoke leather engraving on select models.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Editorial description and Specs -->
+      <div class="details-section">
+        <h3 class="details-section-title">Product Details</h3>
+        <p class="details-text" id="detailsDescription">Editorial watch description goes here...</p>
+        
+        <h3 class="details-section-title">Top Highlights</h3>
+        <table class="specs-table" id="specsTable">
+          <!-- Rendered Dynamically -->
+        </table>
+      </div>
+    </div>
+
+    <!-- Buy Box Sidebar Column 3 -->
+    <div class="buy-box-sidebar">
+      <div class="buy-price" id="sidebarPrice">Rs. 0</div>
+      
+      <div class="stock-status in-stock" id="sidebarStock">In Stock</div>
+      
+      <div class="delivery-estimate">
+        Ships by insured overnight carrier.<br>
+        Estimated delivery: <strong id="estimatedDelivery">Monday, 6 July</strong>.<br>
+        <span style="font-size: 1.1rem; opacity: 0.8">Direct signature required.</span>
+      </div>
+      
+      <!-- WhatsApp enquire button -->
+      <a id="whatsappEnquiryBtn" href="https://wa.me/918639573693" target="_blank" class="whatsapp-enquire-btn">
+        <svg viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.458h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp Enquire
+      </a>
+      
+      <div class="buy-box-trust">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>1 Year Core Warranty</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>100% Genuine Provenance</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span>Insured Transit Shipping</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="logo footer-logo">core<span>.</span></a>
+          <p class="brand-phrase">Premium watches, quietly curated. Every inquiry is a conversation — not a checkout.</p>
+          <a href="https://wa.me/918639573693" target="_blank" class="btn btn-light">Start a WhatsApp Chat</a>
+        </div>
+        
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4 class="footer-heading">Collections</h4>
+            <ul class="footer-links">
+              <li><a href="gallery.html?category=men">Men</a></li>
+              <li><a href="gallery.html?category=women">Women</a></li>
+              <li><a href="gallery.html?category=kids">Kids</a></li>
+              <li><a href="gallery.html?category=smart">Smart</a></li>
+              <li><a href="gallery.html?category=luxury">Luxury</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-col">
+            <h4 class="footer-heading">Company</h4>
+            <ul class="footer-links">
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="gallery.html?category=topsellers">Top Sellers</a></li>
+              <li><a href="#">Journal</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-col">
+            <h4 class="footer-heading">Contact</h4>
+            <ul class="footer-contact-details">
+              <li>
+                <span>WhatsApp:</span>
+                <a href="https://wa.me/918639573693">+91 86395 73693</a>
+              </li>
+              <li>
+                <span>Email:</span>
+                <a href="mailto:hello@core.watch">hello@core.watch</a>
+              </li>
+            </ul>
+            <div class="footer-socials">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-container">
+        <p>&copy; 2026 core. All rights reserved. Crafted with quiet obsession.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="close-search" id="closeSearch" aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="search-box">
+      <h3 class="search-title">Search our collections</h3>
+      <form class="search-form" onsubmit="event.preventDefault(); window.location.href='gallery.html?q='+encodeURIComponent(document.getElementById('searchInput').value.trim());">
+        <input type="text" placeholder="Type model, strap or size..." id="searchInput" autocomplete="off">
+        <button type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <circle cx="11" cy="11" r="8"></circle>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared product DB and Main Scripts -->
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Product Detail Rendering Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      // Decode watch ID from URL
+      const params = new URLSearchParams(window.location.search);
+      const watchId = parseInt(params.get('id'), 10);
+      
+      const product = window.coreProducts.find(p => p.id === watchId);
+      
+      if (!product) {
+        // Render 404 state
+        document.getElementById('productLayout').innerHTML = `
+          <div style="grid-column: span 3; text-align: center; padding: 12rem 0;">
+            <h2 style="font-family: var(--font-serif); font-size: 4.8rem; margin-bottom: 2.4rem;">Timepiece Not Found</h2>
+            <p style="color: var(--color-gray); margin-bottom: 4rem; font-weight: 300;">The watch reference ID you requested does not exist or has been acquired.</p>
+            <a href="gallery.html" class="btn btn-primary">Back to Catalog</a>
+          </div>
+        `;
+        return;
+      }
+      
+      // Formatting price
+      const formattedPrice = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+      }).format(product.price);
+
+      const escapeHTML = (value) => String(value || '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
+      const maskPrice = (price) => {
+        const digits = String(Math.max(0, Math.floor(Number(price) || 0)));
+        if (!digits || digits === '0') return 'Rs. 0';
+        return 'Rs. ' + digits.charAt(0) + 'x'.repeat(Math.max(0, digits.length - 1));
+      };
+
+      const visiblePrice = maskPrice(product.price);
+
+      // Populate Texts
+      document.title = `CORE. | Acquire ${product.brand} ${product.name}`;
+      
+      // Header active link check
+      const navItem = document.getElementById('nav-' + product.category);
+      if (navItem) navItem.classList.add('active');
+
+      // Breadcrumbs update
+      document.getElementById('breadcrumb-category').textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1) + "'s Watches";
+      document.getElementById('breadcrumb-category').href = `gallery.html?category=${product.category}`;
+      document.getElementById('breadcrumb-product').textContent = product.name;
+      
+      // Details population
+      document.getElementById('detailsBrand').textContent = product.brand;
+      document.getElementById('detailsBrand').href = `gallery.html?brand=${encodeURIComponent(product.brand)}`;
+      document.getElementById('detailsTitle').textContent = `${product.brand} ${product.name} ${product.type} Analog Watch`;
+      document.getElementById('detailsDescription').textContent = product.description;
+      
+      // Stars & reviews count
+      let starsHTML = '';
+      const floorRating = Math.floor(product.rating);
+      for(let i=0; i<5; i++) {
+        starsHTML += i < floorRating ? '★' : '☆';
+      }
+      document.getElementById('detailsStars').textContent = starsHTML;
+      document.getElementById('detailsRatingText').textContent = `(${product.rating} | ${product.reviewsCount} customer ratings)`;
+      
+      // Price tag
+      document.getElementById('detailsPrice').textContent = visiblePrice;
+      document.getElementById('sidebarPrice').textContent = visiblePrice;
+      
+      // Stock Level
+      const stockEl = document.getElementById('sidebarStock');
+      const stockText = product.stockText || ((product.price > 10000 || product.badge === 'Premium') ? 'Only 1 left in stock.' : 'In Stock');
+      const stockStyle = product.stockStyle || ((product.price > 10000 || product.badge === 'Premium') ? 'low-stock' : 'in-stock');
+      stockEl.textContent = stockText;
+      stockEl.className = `stock-status ${stockStyle === 'low-stock' ? 'low-stock' : 'in-stock'}`;
+
+      document.getElementById('estimatedDelivery').textContent = product.estimatedDelivery || 'Monday, 6 July';
+
+      const defaultOffers = [
+        { title: 'Cashback Offer', text: 'Get up to Rs. 2,000 off on direct wire acquisitions.' },
+        { title: 'Preferred Client', text: 'Free bespoke leather engraving on select models.' }
+      ];
+      const offers = Array.isArray(product.offers) && product.offers.length ? product.offers : defaultOffers;
+      document.getElementById('offersGrid').innerHTML = offers.map((offer) => `
+        <div class="offer-card">
+          <h4 class="offer-card-title">${escapeHTML(offer.title)}</h4>
+          <p class="offer-card-text">${escapeHTML(offer.text)}</p>
+        </div>
+      `).join('');
+      
+      // Visual Gallery: Thumbnail population
+      const thumbContainer = document.getElementById('thumbnailList');
+      const mainPreview = document.getElementById('mainPreview');
+      
+      // Set initial main image
+      mainPreview.src = product.images[0];
+      mainPreview.alt = `${product.brand} ${product.name} Main View`;
+      
+      thumbContainer.innerHTML = product.images.map((imgUrl, index) => `
+        <div class="thumbnail-item ${index === 0 ? 'active' : ''}" data-index="${index}">
+          <img src="${imgUrl}" alt="${product.name} View Angle ${index + 1}">
+        </div>
+      `).join('');
+      
+      // Add Thumbnail Switcher Events
+      const thumbs = document.querySelectorAll('.thumbnail-item');
+      thumbs.forEach(thumb => {
+        const triggerEvent = () => {
+          thumbs.forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+          const idx = parseInt(thumb.getAttribute('data-index'), 10);
+          mainPreview.src = product.images[idx];
+        };
+        
+        thumb.addEventListener('mouseenter', triggerEvent);
+        thumb.addEventListener('click', triggerEvent);
+      });
+      
+      // Specs Table
+      const specsTable = document.getElementById('specsTable');
+      specsTable.innerHTML = Object.entries(product.specs || {}).map(([key, val]) => `
+        <tr>
+          <td class="label">${key}</td>
+          <td class="value">${val}</td>
+        </tr>
+      `).join('');
+      
+      // WhatsApp Enquiry Redirect prefills
+      // pre-filled message format
+      const waMsg = `Hi, I am interested in inquiring about the ${product.brand} ${product.name} (ID: CORE-${product.id.toString().padStart(3, '0')}). Please let me know its availability and acquisition details.`;
+      const waURL = `https://wa.me/918639573693?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('whatsappEnquiryBtn').href = waURL;
+    });
+  </script>
+</body>
+</html>

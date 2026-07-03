@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE. | Watch Collection</title>
+  <meta name="description" content="Explore CORE premium watch collections. Select from Men, Women, Kids, and Smart Watches.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">core<span>.</span></a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gallery.html?category=men" class="nav-link" id="nav-men">Men</a>
+        <a href="gallery.html?category=women" class="nav-link" id="nav-women">Women</a>
+        <a href="gallery.html?category=kids" class="nav-link" id="nav-kids">Kids</a>
+        <a href="gallery.html?category=smart" class="nav-link" id="nav-smart">Smart Watches</a>
+        <a href="gallery.html?category=topsellers" class="nav-link" id="nav-topsellers">Top Sellers</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#faq" class="nav-link">Contact</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="nav-btn" id="searchTrigger" aria-label="Search Collection">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="https://wa.me/918639573693" target="_blank" class="nav-btn whatsapp-link" aria-label="Chat on WhatsApp">
+          <svg class="icon whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.458h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+        <button class="nav-btn mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="index.html">Home</a><span>/</span><a href="gallery.html">Watches</a><span>/</span><span id="breadcrumb-category">Collection</span>
+  </div>
+
+  <!-- Gallery Catalog Layout -->
+  <main class="gallery-layout">
+    <!-- Filters Sidebar -->
+    <aside class="filter-sidebar">
+      <h2 class="filter-title">Filters</h2>
+      
+      <!-- Categories Filter -->
+      <div class="filter-section">
+        <h3 class="filter-section-title">Categories</h3>
+        <div class="filter-options">
+          <label class="filter-label">
+            <input type="checkbox" name="category" value="men" id="chk-men">
+            <span>Men</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="category" value="women" id="chk-women">
+            <span>Women</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="category" value="kids" id="chk-kids">
+            <span>Kids</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="category" value="smart" id="chk-smart">
+            <span>Smart Watches</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Brand Filter -->
+      <div class="filter-section">
+        <h3 class="filter-section-title">Brand</h3>
+        <div class="filter-options">
+          <label class="filter-label">
+            <input type="checkbox" name="brand" value="Daniel Klein">
+            <span>Daniel Klein</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="brand" value="GUESS">
+            <span>GUESS</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="brand" value="WROGN">
+            <span>WROGN</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="brand" value="Sonata">
+            <span>Sonata</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="brand" value="Alba">
+            <span>Alba</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Price Filter -->
+      <div class="filter-section">
+        <h3 class="filter-section-title">Price Limit</h3>
+        <div class="price-slider-container">
+          <input type="range" class="price-slider" id="priceRange" min="500" max="20000" step="500" value="20000">
+          <div class="price-values">
+            <span>Min: Rs. 500</span>
+            <span id="priceValDisplay">Max: Rs. 20,000</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Color Filter -->
+      <div class="filter-section">
+        <h3 class="filter-section-title">Dial Color</h3>
+        <div class="filter-options">
+          <label class="filter-label">
+            <input type="checkbox" name="color" value="Black">
+            <span>Black</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="color" value="White">
+            <span>White</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="color" value="Gold">
+            <span>Gold</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="color" value="Green">
+            <span>Green</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="color" value="Grey">
+            <span>Grey</span>
+          </label>
+          <label class="filter-label">
+            <input type="checkbox" name="color" value="Pink">
+            <span>Pink</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products Grid & Sort -->
+    <section class="gallery-content">
+      <div class="gallery-header-info">
+        <span class="results-count" id="resultsCount">Showing 0 products</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="recommended">Sort by: Recommended</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Customer Rating</option>
+        </select>
+      </div>
+      
+      <div class="gallery-products-grid" id="productsContainer">
+        <!-- Rendered Dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- FAQ Section Accordion -->
+  <section class="faq" id="faq" style="border-top: 1px solid var(--color-gray-light)">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title text-center">Frequently Asked Questions</h2>
+      </div>
+      
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>How fast is delivery?</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              All watches are dispatched via insured overnight express courier within 24-48 hours of acquisition confirmation. Tracking links are provided via WhatsApp and email.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>Do you offer returns?</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              Yes, we provide a 7-day inspection window. If the timepiece remains in its original unworn condition with security seals intact, a full return can be requested.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="faq-cta text-center">
+        <p>Still curious? A quick chat covers everything.</p>
+        <a href="https://wa.me/918639573693" target="_blank" class="btn btn-primary">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="logo footer-logo">core<span>.</span></a>
+          <p class="brand-phrase">Premium watches, quietly curated. Every inquiry is a conversation — not a checkout.</p>
+          <a href="https://wa.me/918639573693" target="_blank" class="btn btn-light">Start a WhatsApp Chat</a>
+        </div>
+        
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4 class="footer-heading">Collections</h4>
+            <ul class="footer-links">
+              <li><a href="gallery.html?category=men">Men</a></li>
+              <li><a href="gallery.html?category=women">Women</a></li>
+              <li><a href="gallery.html?category=kids">Kids</a></li>
+              <li><a href="gallery.html?category=smart">Smart</a></li>
+              <li><a href="gallery.html?category=luxury">Luxury</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-col">
+            <h4 class="footer-heading">Company</h4>
+            <ul class="footer-links">
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="gallery.html?category=topsellers">Top Sellers</a></li>
+              <li><a href="#">Journal</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-col">
+            <h4 class="footer-heading">Contact</h4>
+            <ul class="footer-contact-details">
+              <li>
+                <span>WhatsApp:</span>
+                <a href="https://wa.me/918639573693">+91 86395 73693</a>
+              </li>
+              <li>
+                <span>Email:</span>
+                <a href="mailto:hello@core.watch">hello@core.watch</a>
+              </li>
+            </ul>
+            <div class="footer-socials">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-container">
+        <p>&copy; 2026 core. All rights reserved. Crafted with quiet obsession.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="close-search" id="closeSearch" aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="search-box">
+      <h3 class="search-title">Search our collections</h3>
+      <form class="search-form" onsubmit="event.preventDefault(); handleSearchSubmit();">
+        <input type="text" placeholder="Type model, strap or size..." id="searchInput" autocomplete="off">
+        <button type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <circle cx="11" cy="11" r="8"></circle>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript and Shared Product DB -->
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script src="tracker.js"></script>
+  <script>
+    // Catalog Filtering Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('productsContainer');
+      const resultsCount = document.getElementById('resultsCount');
+      const breadcrumbCat = document.getElementById('breadcrumb-category');
+      const sortSelect = document.getElementById('sortSelect');
+      const priceRange = document.getElementById('priceRange');
+      const priceValDisplay = document.getElementById('priceValDisplay');
+      
+      // Parse category parameters from URL
+      const params = new URLSearchParams(window.location.search);
+      const urlCategory = params.get('category');
+      
+      // Pre-select category checkboxes based on URL
+      if (urlCategory) {
+        if (urlCategory === 'topsellers') {
+          // Topsellers is a flag, we'll keep categories unchecked or handle specially
+          breadcrumbCat.textContent = "Top Sellers";
+          document.getElementById('nav-topsellers').classList.add('active');
+        } else if (urlCategory === 'luxury' || urlCategory === 'classic' || urlCategory === 'sports') {
+          breadcrumbCat.textContent = urlCategory.charAt(0).toUpperCase() + urlCategory.slice(1) + " Collection";
+        } else {
+          const chk = document.getElementById('chk-' + urlCategory);
+          if (chk) chk.checked = true;
+          breadcrumbCat.textContent = urlCategory.charAt(0).toUpperCase() + urlCategory.slice(1) + "'s Watches";
+          const navItem = document.getElementById('nav-' + urlCategory);
+          if (navItem) navItem.classList.add('active');
+        }
+      } else {
+        breadcrumbCat.textContent = "All Watches";
+      }
+
+      // Format Price to INR
+      function formatPrice(val) {
+        return new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+          maximumFractionDigits: 0
+        }).format(val);
+      }
+
+      function formatMaskedPrice(val) {
+        const digits = String(Math.max(0, Math.floor(Number(val) || 0)));
+        if (!digits || digits === '0') return 'Rs. 0';
+        return 'Rs. ' + digits.charAt(0) + 'x'.repeat(Math.max(0, digits.length - 1));
+      }
+
+      // Render Loop
+      function render() {
+        // Collect checked categories
+        const checkedCats = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(el => el.value);
+        // Collect checked brands
+        const checkedBrands = Array.from(document.querySelectorAll('input[name="brand"]:checked')).map(el => el.value);
+        // Collect checked colors
+        const checkedColors = Array.from(document.querySelectorAll('input[name="color"]:checked')).map(el => el.value);
+        // Price limit
+        const maxPrice = parseFloat(priceRange.value);
+        priceValDisplay.textContent = 'Max: ' + formatPrice(maxPrice);
+        
+        // Filter out admin-hidden products
+        let list = [...window.coreProducts].filter(p => p.status !== 'hidden');
+        
+        // 1. Filter Category (From checkbox or from URL topseller/type flag if checkboxes empty)
+        if (checkedCats.length > 0) {
+          list = list.filter(p => checkedCats.includes(p.category));
+        } else if (urlCategory) {
+          if (urlCategory === 'topsellers') {
+            list = list.filter(p => p.isTopSeller);
+          } else if (urlCategory === 'luxury' || urlCategory === 'classic' || urlCategory === 'sports') {
+            list = list.filter(p => p.type.toLowerCase() === urlCategory);
+          } else {
+            // Filter by url param if checkboxes got cleared manually
+            list = list.filter(p => p.category === urlCategory);
+          }
+        }
+        
+        // 2. Filter Brand
+        if (checkedBrands.length > 0) {
+          list = list.filter(p => checkedBrands.includes(p.brand));
+        }
+        
+        // 3. Filter Price
+        list = list.filter(p => p.price <= maxPrice);
+        
+        // 4. Filter Color
+        if (checkedColors.length > 0) {
+          list = list.filter(p => {
+            const dialColor = p.specs["Dial colour"] || "";
+            return checkedColors.some(c => dialColor.toLowerCase().includes(c.toLowerCase()));
+          });
+        }
+        
+        // 5. Sorting
+        const sortType = sortSelect.value;
+        if (sortType === 'price-low') {
+          list.sort((a, b) => a.price - b.price);
+        } else if (sortType === 'price-high') {
+          list.sort((a, b) => b.price - a.price);
+        } else if (sortType === 'rating') {
+          list.sort((a, b) => b.rating - a.rating);
+        }
+        
+        // Render Output HTML
+        if (list.length === 0) {
+          container.innerHTML = `<div style="grid-column: span 3; text-align: center; padding: 8rem 0; color: var(--color-gray); font-size: 1.8rem; font-weight: 300;">No timepieces match your active filters.</div>`;
+          resultsCount.textContent = 'Showing 0 products';
+          return;
+        }
+        
+        resultsCount.textContent = `Showing ${list.length} product${list.length > 1 ? 's' : ''}`;
+        
+        container.innerHTML = list.map(p => `
+          <div class="product-card" data-track-id="${p.id}" onclick="window.location.href='product.html?id=${p.id}'" style="cursor: pointer;">
+            <div class="product-img-wrapper" style="position: relative;">
+              ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+              <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+              <span class="product-rating-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>${p.rating}</span> | <span style="opacity: 0.6; font-weight: 300;">${p.reviewsCount >= 1000 ? (p.reviewsCount/1000).toFixed(1) + 'k' : p.reviewsCount}</span>
+              </span>
+            </div>
+            <div class="product-info">
+              <span class="product-type" style="font-weight: 700; color: var(--color-dark); margin-bottom: 0.4rem;">${p.brand}</span>
+              <span class="product-type" style="margin-bottom: 0.8rem; opacity: 0.8;">${p.type} Watch</span>
+              <h3 class="product-title" style="font-size: 2.4rem; margin-bottom: 0.6rem;">${p.name}</h3>
+              <div class="product-price">${formatMaskedPrice(p.price)}</div>
+              <a href="product.html?id=${p.id}" class="inquire-btn" onclick="event.stopPropagation();">View Details</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Add filter listeners
+      document.querySelectorAll('input[type="checkbox"]').forEach(el => el.addEventListener('change', render));
+      sortSelect.addEventListener('change', render);
+      priceRange.addEventListener('input', render);
+      
+      // Initial render
+      render();
+    });
+
+    // Custom search overlay submission handling
+    function handleSearchSubmit() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (!q) return;
+      
+      // Search logic: Redirect to gallery.html and let user view items containing query
+      window.location.href = 'gallery.html?q=' + encodeURIComponent(q);
+    }
+    
+    // Check if query in URL and filter
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        document.getElementById('breadcrumb-category').textContent = `Search: "${q}"`;
+        // Override render logic to filter by name or brand matching query
+        const container = document.getElementById('productsContainer');
+        const resultsCount = document.getElementById('resultsCount');
+        
+        let list = window.coreProducts.filter(p => 
+          p.name.toLowerCase().includes(q) || 
+          p.brand.toLowerCase().includes(q) || 
+          p.category.toLowerCase().includes(q) ||
+          p.type.toLowerCase().includes(q)
+        );
+        
+        resultsCount.textContent = `Showing ${list.length} product${list.length > 1 ? 's' : ''}`;
+        
+        if (list.length === 0) {
+          container.innerHTML = `<div style="grid-column: span 3; text-align: center; padding: 8rem 0; color: var(--color-gray); font-size: 1.8rem; font-weight: 300;">No timepieces match search query "${q}".</div>`;
+          return;
+        }
+        
+        container.innerHTML = list.map(p => `
+          <div class="product-card" data-track-id="${p.id}" onclick="window.location.href='product.html?id=${p.id}'" style="cursor: pointer;">
+            <div class="product-img-wrapper" style="position: relative;">
+              ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+              <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+              <span class="product-rating-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>${p.rating}</span> | <span style="opacity: 0.6; font-weight: 300;">${p.reviewsCount >= 1000 ? (p.reviewsCount/1000).toFixed(1) + 'k' : p.reviewsCount}</span>
+              </span>
+            </div>
+            <div class="product-info">
+              <span class="product-type" style="font-weight: 700; color: var(--color-dark); margin-bottom: 0.4rem;">${p.brand}</span>
+              <span class="product-type" style="margin-bottom: 0.8rem; opacity: 0.8;">${p.type} Watch</span>
+              <h3 class="product-title" style="font-size: 2.4rem; margin-bottom: 0.6rem;">${p.name}</h3>
+              <div class="product-price">${formatMaskedPrice(p.price)}</div>
+              <a href="product.html?id=${p.id}" class="inquire-btn" onclick="event.stopPropagation();">View Details</a>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

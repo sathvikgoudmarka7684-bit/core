@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE. Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       LOGIN SCREEN
+  ════════════════════════════════════════════════════════ -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">core<span>.</span></div>
+      <div class="login-subtitle">Admin Panel</div>
+      <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-pw">Password</label>
+          <input class="form-input" type="password" id="login-pw" placeholder="Enter admin password" autocomplete="current-password" required>
+          <div class="login-error" id="login-error">Incorrect password. Please try again.</div>
+        </div>
+        <button type="submit" class="btn-login">Enter Admin Panel</button>
+      </form>
+      <p class="login-hint">Default password: <strong>admin123</strong></p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       ADMIN APP
+  ════════════════════════════════════════════════════════ -->
+  <div id="admin-app" class="hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand" target="_blank">core<span>.</span></a>
+        <div class="sidebar-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
+          Admin
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <button class="nav-item active" data-nav="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Dashboard
+        </button>
+
+        <div class="nav-section-label">Manage</div>
+        <button class="nav-item" data-nav="products">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9h3m-3 6h6"/>
+          </svg>
+          Products
+        </button>
+        <button class="nav-item" data-nav="homepage">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+          Homepage
+        </button>
+
+        <div class="nav-section-label">Insights</div>
+        <button class="nav-item" data-nav="analytics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-meta">Logged in as Admin</div>
+        <button class="btn-logout" onclick="logout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrap -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-right">
+          <a href="index.html" target="_blank" class="topbar-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View Site
+          </a>
+          <div class="admin-avatar">A</div>
+        </div>
+      </header>
+
+      <main class="main-content">
+
+        <!-- ──────── DASHBOARD SECTION ──────── -->
+        <section id="sec-dashboard">
+          <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Overview of your CORE watch store.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9h3m-3 6h6"/></svg>
+              </div>
+              <div class="stat-value" id="stat-products">0</div>
+              <div class="stat-label">Active Products</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="stat-value" id="stat-views">0</div>
+              <div class="stat-label">Total Card Views</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M13 12H3"/></svg>
+              </div>
+              <div class="stat-value" id="stat-clicks">0</div>
+              <div class="stat-label">Total Clicks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-value" id="stat-avgtime">0s</div>
+              <div class="stat-label">Avg. View Time</div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="section-card">
+              <div class="section-card-header">
+                <span class="section-card-title">Top Products by Views</span>
+              </div>
+              <div class="section-card-body">
+                <div class="chart-bar-list" id="top-products-chart">
+                  <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <p>No data yet</p>
+                    <small>Browse the website to generate analytics</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-card-header">
+                <span class="section-card-title">Recent User Activity</span>
+              </div>
+              <div class="section-card-body" style="padding:0">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Time Spent</th>
+                      <th>When</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-activity">
+                    <tr>
+                      <td colspan="3" style="text-align:center;color:var(--text-muted);padding:3rem">No activity yet</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ──────── PRODUCTS SECTION ──────── -->
+        <section id="sec-products" class="hidden">
+          <div class="page-header">
+            <h1 class="page-title">Products</h1>
+            <p class="page-subtitle">Manage your watch catalogue — edit titles, prices, images, and status.</p>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-body">
+              <div class="table-toolbar">
+                <input class="table-search" type="text" id="product-search" placeholder="Search by name, brand, category…" oninput="renderProducts(this.value)">
+                <div style="display:flex;gap:1rem;align-items:center">
+                  <span class="table-count" id="products-count"></span>
+                  <button class="btn btn-primary" onclick="openEditModal(null)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Product
+                  </button>
+                </div>
+              </div>
+
+              <div style="overflow-x:auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Product</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Badge</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="products-tbody">
+                    <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:4rem">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ──────── HOMEPAGE SECTION ──────── -->
+        <section id="sec-homepage" class="hidden">
+          <div class="page-header">
+            <h1 class="page-title">Homepage</h1>
+            <p class="page-subtitle">Edit hero, collection card, and masonry grid images displayed on the main site.</p>
+          </div>
+
+          <div class="section-tabs">
+            <button class="section-tab active" data-hptab="hero" onclick="switchHpTab('hero', this)">Hero</button>
+            <button class="section-tab" data-hptab="collections" onclick="switchHpTab('collections', this)">Collections</button>
+            <button class="section-tab" data-hptab="masonry" onclick="switchHpTab('masonry', this)">Grid</button>
+          </div>
+
+          <!-- Hero Tab -->
+          <div id="hptab-hero">
+            <div class="section-card">
+              <div class="section-card-header">
+                <span class="section-card-title">Hero Background Image</span>
+              </div>
+              <div class="section-card-body">
+                <div style="max-width:500px">
+                  <img id="hp-hero-preview" class="image-preview" src="" alt="Hero preview" style="height:220px">
+                  <div class="form-group" style="margin-bottom:0">
+                    <label class="form-label">Image URL</label>
+                    <input class="image-url-input" type="url" id="hp-hero-url" placeholder="https://…" oninput="livePreview('hp-hero-url','hp-hero-preview')">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collections Tab -->
+          <div id="hptab-collections" class="hidden">
+            <div class="section-card">
+              <div class="section-card-header">
+                <span class="section-card-title">Collection Cards (Four Worlds Section)</span>
+              </div>
+              <div class="section-card-body">
+                <div class="image-grid">
+                  <div class="image-editor">
+                    <div class="image-editor-label">Men's Watches</div>
+                    <img id="hp-col-men-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-col-men-url" placeholder="https://…" oninput="livePreview('hp-col-men-url','hp-col-men-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Women's Watches</div>
+                    <img id="hp-col-women-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-col-women-url" placeholder="https://…" oninput="livePreview('hp-col-women-url','hp-col-women-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Kids' Watches</div>
+                    <img id="hp-col-kids-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-col-kids-url" placeholder="https://…" oninput="livePreview('hp-col-kids-url','hp-col-kids-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Smart Watches</div>
+                    <img id="hp-col-smart-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-col-smart-url" placeholder="https://…" oninput="livePreview('hp-col-smart-url','hp-col-smart-preview')">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Masonry Tab -->
+          <div id="hptab-masonry" class="hidden">
+            <div class="section-card">
+              <div class="section-card-header">
+                <span class="section-card-title">Collections Grid (Masonry)</span>
+              </div>
+              <div class="section-card-body">
+                <div class="image-grid">
+                  <div class="image-editor">
+                    <div class="image-editor-label">Men (Large)</div>
+                    <img id="hp-mas-men-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-men-url" placeholder="https://…" oninput="livePreview('hp-mas-men-url','hp-mas-men-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Women</div>
+                    <img id="hp-mas-women-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-women-url" placeholder="https://…" oninput="livePreview('hp-mas-women-url','hp-mas-women-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Kids</div>
+                    <img id="hp-mas-kids-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-kids-url" placeholder="https://…" oninput="livePreview('hp-mas-kids-url','hp-mas-kids-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Smart Watches</div>
+                    <img id="hp-mas-smart-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-smart-url" placeholder="https://…" oninput="livePreview('hp-mas-smart-url','hp-mas-smart-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Luxury</div>
+                    <img id="hp-mas-luxury-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-luxury-url" placeholder="https://…" oninput="livePreview('hp-mas-luxury-url','hp-mas-luxury-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Classic</div>
+                    <img id="hp-mas-classic-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-classic-url" placeholder="https://…" oninput="livePreview('hp-mas-classic-url','hp-mas-classic-preview')">
+                  </div>
+                  <div class="image-editor">
+                    <div class="image-editor-label">Sports</div>
+                    <img id="hp-mas-sports-preview" class="image-preview" src="" alt="">
+                    <input class="image-url-input" type="url" id="hp-mas-sports-url" placeholder="https://…" oninput="livePreview('hp-mas-sports-url','hp-mas-sports-preview')">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1.2rem;justify-content:flex-end">
+            <button class="btn btn-outline" onclick="resetHomepageSection()">Reset to Defaults</button>
+            <button class="btn btn-primary" onclick="saveHomepageSettings()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save All Changes
+            </button>
+          </div>
+        </section>
+
+        <!-- ──────── ANALYTICS SECTION ──────── -->
+        <section id="sec-analytics" class="hidden">
+          <div class="page-header">
+            <h1 class="page-title">Analytics</h1>
+            <p class="page-subtitle">User engagement per product — tracked via hover time and clicks.</p>
+          </div>
+
+          <div class="analytics-stat-grid">
+            <div class="ana-stat">
+              <div class="ana-stat-value" id="ana-views">0</div>
+              <div class="ana-stat-label">Total Views</div>
+            </div>
+            <div class="ana-stat">
+              <div class="ana-stat-value" id="ana-clicks">0</div>
+              <div class="ana-stat-label">Total Clicks</div>
+            </div>
+            <div class="ana-stat">
+              <div class="ana-stat-value" id="ana-time">—</div>
+              <div class="ana-stat-label">Total Time Spent</div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-header">
+              <span class="section-card-title">Per-Product Engagement</span>
+              <button class="btn btn-danger btn-sm" onclick="clearAnalytics()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                Clear Data
+              </button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Views</th>
+                    <th>Total Time</th>
+                    <th>Clicks</th>
+                    <th>Avg. Time / View</th>
+                    <th>Last Seen</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-tbody">
+                  <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:4rem">No analytics data yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       EDIT PRODUCT MODAL
+  ════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="product-modal" onclick="handleModalBgClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Edit Product</h2>
+        <button class="modal-close" onclick="closeEditModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Product Name *</label>
+            <input class="form-input" type="text" id="edit-name" placeholder="e.g. Onyx Minimalist">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brand</label>
+            <input class="form-input" type="text" id="edit-brand" placeholder="e.g. Daniel Klein">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="edit-category">
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+              <option value="kids">Kids</option>
+              <option value="smart">Smart</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <input class="form-input" type="text" id="edit-type" placeholder="e.g. Classic, Luxury, Sports">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Price (₹)</label>
+            <input class="form-input" type="number" id="edit-price" placeholder="e.g. 9999" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Badge Label</label>
+            <input class="form-input" type="text" id="edit-badge" placeholder="e.g. Best Seller, New, Premium">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="edit-status">
+              <option value="active">Active (Visible)</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Top Seller</label>
+            <select class="form-select" id="edit-topseller">
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Stock Text</label>
+            <input class="form-input" type="text" id="edit-stock-text" placeholder="e.g. In Stock or Only 2 left in stock">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Style</label>
+            <select class="form-select" id="edit-stock-style">
+              <option value="in-stock">Green / In stock</option>
+              <option value="low-stock">Gold / Low stock</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estimated Delivery</label>
+          <input class="form-input" type="text" id="edit-delivery" placeholder="e.g. Monday, 6 July">
+          <div class="form-hint">This appears after "Estimated delivery:" in the buy box.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image URLs</label>
+          <textarea class="form-textarea" id="edit-images" rows="4" placeholder="One URL per line&#10;https://images.unsplash.com/…&#10;https://images.unsplash.com/…"></textarea>
+          <div class="form-hint">Enter one image URL per line. The first image is the main display image.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="edit-description" rows="3" placeholder="Product description…"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Offers</label>
+          <textarea class="form-textarea" id="edit-offers" rows="4" placeholder="Cashback Offer | Get up to Rs. 2,000 off&#10;Preferred Client | Free engraving on select models"></textarea>
+          <div class="form-hint">One offer per line. Use: title | details</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Top Highlights</label>
+          <textarea class="form-textarea" id="edit-specs" rows="5" placeholder="Case diameter | 45 Millimetres&#10;Band colour | Textured Silicone Green&#10;Water resistance | 20 BAR"></textarea>
+          <div class="form-hint">One highlight per line. Use: label | value</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProduct()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/></svg>
+          Save Product
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       CONFIRM DELETE MODAL
+  ════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="confirm-modal">
+    <div class="confirm-card">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+      </div>
+      <div class="confirm-title">Delete Product</div>
+      <p class="confirm-text" id="confirm-text">Are you sure you want to delete this product?</p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" onclick="closeConfirm()">Cancel</button>
+        <button class="btn btn-danger" onclick="executeDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Load products database -->
+  <script src="products.js"></script>
+
+  <!-- ════════════════════════════════════════════════════════
+       ADMIN JAVASCRIPT
+  ════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Constants ──────────────────────────────────────────────────────
+    const PRODUCTS_KEY  = 'core_products';
+    const ANALYTICS_KEY = 'core_analytics';
+    const HOMEPAGE_KEY  = 'core_homepage';
+    const SESSION_KEY   = 'core_admin_session';
+    const ADMIN_PWD     = 'admin123';
+
+    const DEFAULT_IMGS = {
+      hero: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1400&auto=format&fit=crop',
+      collections: {
+        men:   'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=600&auto=format&fit=crop',
+        women: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=600&auto=format&fit=crop',
+        kids:  'https://images.unsplash.com/photo-1510017808632-95f06e686c17?q=80&w=600&auto=format&fit=crop',
+        smart: 'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?q=80&w=600&auto=format&fit=crop'
+      },
+      masonry: {
+        men:    'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=800&auto=format&fit=crop',
+        women:  'https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=600&auto=format&fit=crop',
+        kids:   'https://images.unsplash.com/photo-1510017808632-95f06e686c17?q=80&w=600&auto=format&fit=crop',
+        smart:  'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?q=80&w=600&auto=format&fit=crop',
+        luxury: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=600&auto=format&fit=crop',
+        classic:'https://images.unsplash.com/photo-1495856458515-083d14ddc775?q=80&w=600&auto=format&fit=crop',
+        sports: 'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?q=80&w=600&auto=format&fit=crop'
+      }
+    };
+
+    // ── State ───────────────────────────────────────────────────────────
+    let products        = [];
+    let analytics       = {};
+    let homepageSettings = {};
+    let deleteTarget    = null;
+    let toastTimer      = null;
+
+    // ── Boot ────────────────────────────────────────────────────────────
+    function boot() {
+      if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+        document.getElementById('login-screen').classList.add('hidden');
+        showAdmin();
+      }
+      setupNavigation();
+    }
+
+    // ── Auth ────────────────────────────────────────────────────────────
+    function handleLogin(e) {
+      e.preventDefault();
+      const pw = document.getElementById('login-pw').value;
+      const err = document.getElementById('login-error');
+      if (pw === ADMIN_PWD) {
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        document.getElementById('login-screen').classList.add('hidden');
+        showAdmin();
+      } else {
+        err.classList.add('show');
+        document.getElementById('login-pw').value = '';
+        document.getElementById('login-pw').focus();
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    }
+
+    function showAdmin() {
+      loadData();
+      document.getElementById('admin-app').classList.remove('hidden');
+      navigateTo('dashboard');
+    }
+
+    // ── Data ─────────────────────────────────────────────────────────────
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(PRODUCTS_KEY);
+        if (saved) {
+          products = JSON.parse(saved);
+        } else {
+          // Use default coreProducts, ensure all have status field
+          products = (window.coreProducts || []).map(function(p) {
+            return Object.assign({}, p, { status: p.status || 'active' });
+          });
+        }
+      } catch(e) { products = []; }
+
+      try {
+        analytics = JSON.parse(localStorage.getItem(ANALYTICS_KEY) || '{}');
+      } catch(e) { analytics = {}; }
+
+      try {
+        homepageSettings = JSON.parse(localStorage.getItem(HOMEPAGE_KEY) || '{}');
+      } catch(e) { homepageSettings = {}; }
+    }
+
+    function saveProducts() {
+      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+    }
+
+    function saveHomepage() {
+      localStorage.setItem(HOMEPAGE_KEY, JSON.stringify(homepageSettings));
+    }
+
+    // ── Navigation ───────────────────────────────────────────────────────
+    const SECTIONS = ['dashboard', 'products', 'homepage', 'analytics'];
+    const TITLES = { dashboard: 'Dashboard', products: 'Products', homepage: 'Homepage', analytics: 'Analytics' };
+
+    function setupNavigation() {
+      document.querySelectorAll('[data-nav]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          navigateTo(this.getAttribute('data-nav'));
+        });
+      });
+    }
+
+    function navigateTo(section) {
+      document.querySelectorAll('[data-nav]').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === section);
+      });
+      SECTIONS.forEach(function(s) {
+        var el = document.getElementById('sec-' + s);
+        if (el) el.classList.toggle('hidden', s !== section);
+      });
+      document.getElementById('topbar-title').textContent = TITLES[section] || section;
+
+      if (section === 'dashboard') renderDashboard();
+      else if (section === 'products') renderProducts();
+      else if (section === 'homepage') renderHomepage();
+      else if (section === 'analytics') renderAnalytics();
+    }
+
+    // ── Dashboard ────────────────────────────────────────────────────────
+    function renderDashboard() {
+      loadData();
+      var activeProducts = products.filter(function(p) { return p.status !== 'hidden'; }).length;
+      var allA = Object.values(analytics);
+      var totalViews  = allA.reduce(function(s,a) { return s + (a.views || 0); }, 0);
+      var totalClicks = allA.reduce(function(s,a) { return s + (a.clicks || 0); }, 0);
+      var totalTime   = allA.reduce(function(s,a) { return s + (a.totalTime || 0); }, 0);
+      var avgTime = totalViews > 0 ? Math.round(totalTime / totalViews / 1000) : 0;
+
+      document.getElementById('stat-products').textContent = activeProducts;
+      document.getElementById('stat-views').textContent    = totalViews;
+      document.getElementById('stat-clicks').textContent   = totalClicks;
+      document.getElementById('stat-avgtime').textContent  = avgTime + 's';
+
+      // Top products chart
+      var ranked = Object.entries(analytics).map(function(entry) {
+        var id = entry[0], data = entry[1];
+        var prod = products.find(function(p) { return String(p.id) === String(id); });
+        return { name: prod ? prod.name : ('Product #' + id), views: data.views || 0 };
+      }).sort(function(a,b) { return b.views - a.views; }).slice(0, 5);
+
+      var chartEl = document.getElementById('top-products-chart');
+      if (ranked.length === 0 || ranked[0].views === 0) {
+        chartEl.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg><p>No analytics yet</p><small>Browse the site to generate data</small></div>';
+      } else {
+        var maxV = ranked[0].views || 1;
+        chartEl.innerHTML = ranked.map(function(item) {
+          var pct = Math.round((item.views / maxV) * 100);
+          return '<div class="chart-bar-item"><div class="chart-label" title="' + item.name + '">' + item.name + '</div><div class="chart-bar-track"><div class="chart-bar-fill" style="width:' + pct + '%"></div></div><div class="chart-val">' + item.views + '</div></div>';
+        }).join('');
+      }
+
+      // Recent activity
+      var sessions = [];
+      Object.entries(analytics).forEach(function(entry) {
+        var id = entry[0], data = entry[1];
+        if (data.sessions) {
+          var prod = products.find(function(p) { return String(p.id) === String(id); });
+          data.sessions.forEach(function(s) {
+            sessions.push({ name: prod ? prod.name : '#' + id, ms: s.ms, at: s.at });
+          });
+        }
+      });
+      sessions.sort(function(a,b) { return b.at - a.at; });
+
+      var actEl = document.getElementById('recent-activity');
+      if (sessions.length === 0) {
+        actEl.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:3rem">No activity yet</td></tr>';
+      } else {
+        actEl.innerHTML = sessions.slice(0, 8).map(function(s) {
+          return '<tr><td style="font-weight:500">' + s.name + '</td><td>' + fmtDuration(s.ms) + '</td><td style="color:var(--text-muted)">' + fmtAgo(s.at) + '</td></tr>';
+        }).join('');
+      }
+    }
+
+    // ── Products ─────────────────────────────────────────────────────────
+    function renderProducts(search) {
+      var q = (search !== undefined ? search : document.getElementById('product-search').value || '').toLowerCase();
+      var list = products.filter(function(p) {
+        if (!q) return true;
+        return (p.name||'').toLowerCase().includes(q) || (p.brand||'').toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q);
+      });
+
+      document.getElementById('products-count').textContent = list.length + ' product' + (list.length !== 1 ? 's' : '');
+      var tbody = document.getElementById('products-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:4rem">No products found</td></tr>';
+        return;
+      }
+
+      var fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' fill='%23222'/%3E%3C/svg%3E";
+
+      tbody.innerHTML = list.map(function(p) {
+        var imgSrc = (p.images && p.images[0]) ? p.images[0] : fallback;
+        var statusBadge = p.status === 'hidden'
+          ? '<span class="badge badge-hidden">Hidden</span>'
+          : '<span class="badge badge-active">Active</span>';
+        var eyeIcon = p.status === 'hidden'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+        return '<tr>' +
+          '<td><img class="product-thumb" src="' + imgSrc + '" alt="' + p.name + '" onerror="this.src=\'' + fallback + '\'"></td>' +
+          '<td><div style="font-weight:600;color:var(--text)">' + p.name + '</div><div style="font-size:1.2rem;color:var(--text-muted);margin-top:0.2rem">' + (p.brand||'—') + '</div></td>' +
+          '<td><span class="badge badge-gold">' + (p.category||'—') + '</span></td>' +
+          '<td style="font-weight:600">₹' + Number(p.price||0).toLocaleString('en-IN') + '</td>' +
+          '<td>' + (p.badge || '<span style="color:var(--text-muted)">—</span>') + '</td>' +
+          '<td>' + statusBadge + '</td>' +
+          '<td><div class="actions-cell">' +
+            '<button class="btn-icon" title="Edit" onclick="openEditModal(' + p.id + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+            '<button class="btn-icon" title="' + (p.status === 'hidden' ? 'Show' : 'Hide') + '" onclick="toggleStatus(' + p.id + ')">' + eyeIcon + '</button>' +
+            '<button class="btn-icon danger" title="Delete" onclick="confirmDelete(' + p.id + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function toggleStatus(id) {
+      var p = products.find(function(p) { return p.id === id; });
+      if (!p) return;
+      p.status = (p.status === 'hidden') ? 'active' : 'hidden';
+      saveProducts();
+      renderProducts();
+      showToast(p.name + ' is now ' + p.status, 'success');
+    }
+
+    // ── Edit Modal ───────────────────────────────────────────────────────
+    function linesFromSpecs(specs) {
+      return Object.entries(specs || {}).map(function(entry) {
+        return entry[0] + ' | ' + entry[1];
+      }).join('\n');
+    }
+
+    function specsFromLines(text) {
+      var specs = {};
+      text.split('\n').map(function(s) { return s.trim(); }).filter(Boolean).forEach(function(line) {
+        var parts = line.split('|');
+        var key = (parts.shift() || '').trim();
+        var value = parts.join('|').trim();
+        if (key && value) specs[key] = value;
+      });
+      return specs;
+    }
+
+    function linesFromOffers(offers) {
+      return (offers || []).map(function(offer) {
+        return (offer.title || '') + ' | ' + (offer.text || '');
+      }).join('\n');
+    }
+
+    function offersFromLines(text) {
+      return text.split('\n').map(function(s) { return s.trim(); }).filter(Boolean).map(function(line) {
+        var parts = line.split('|');
+        return {
+          title: (parts.shift() || '').trim(),
+          text: parts.join('|').trim()
+        };
+      }).filter(function(offer) {
+        return offer.title && offer.text;
+      });
+    }
+
+    function openEditModal(id) {
+      var p = id ? products.find(function(p) { return p.id === id; }) : null;
+      document.getElementById('modal-title').textContent = p ? 'Edit Product' : 'Add New Product';
+      document.getElementById('edit-id').value            = p ? p.id : '';
+      document.getElementById('edit-name').value          = p ? (p.name || '') : '';
+      document.getElementById('edit-brand').value         = p ? (p.brand || '') : '';
+      document.getElementById('edit-category').value      = p ? (p.category || 'men') : 'men';
+      document.getElementById('edit-type').value          = p ? (p.type || '') : '';
+      document.getElementById('edit-price').value         = p ? (p.price || '') : '';
+      document.getElementById('edit-badge').value         = p ? (p.badge || '') : '';
+      document.getElementById('edit-status').value        = p ? (p.status || 'active') : 'active';
+      document.getElementById('edit-topseller').value     = p ? (p.isTopSeller ? 'true' : 'false') : 'false';
+      document.getElementById('edit-stock-text').value    = p ? (p.stockText || '') : 'In Stock';
+      document.getElementById('edit-stock-style').value   = p ? (p.stockStyle || 'in-stock') : 'in-stock';
+      document.getElementById('edit-delivery').value      = p ? (p.estimatedDelivery || '') : '';
+      document.getElementById('edit-images').value        = p ? (p.images || []).join('\n') : '';
+      document.getElementById('edit-description').value   = p ? (p.description || '') : '';
+      document.getElementById('edit-offers').value        = p ? linesFromOffers(p.offers) : '';
+      document.getElementById('edit-specs').value         = p ? linesFromSpecs(p.specs) : '';
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBgClick(e) {
+      if (e.target === e.currentTarget) closeEditModal();
+    }
+
+    function saveProduct() {
+      var id          = document.getElementById('edit-id').value;
+      var name        = document.getElementById('edit-name').value.trim();
+      var brand       = document.getElementById('edit-brand').value.trim();
+      var category    = document.getElementById('edit-category').value;
+      var type        = document.getElementById('edit-type').value.trim();
+      var price       = parseFloat(document.getElementById('edit-price').value) || 0;
+      var badge       = document.getElementById('edit-badge').value.trim();
+      var status      = document.getElementById('edit-status').value;
+      var isTopSeller = document.getElementById('edit-topseller').value === 'true';
+      var stockText   = document.getElementById('edit-stock-text').value.trim();
+      var stockStyle  = document.getElementById('edit-stock-style').value;
+      var estimatedDelivery = document.getElementById('edit-delivery').value.trim();
+      var images      = document.getElementById('edit-images').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+      var description = document.getElementById('edit-description').value.trim();
+      var offers      = offersFromLines(document.getElementById('edit-offers').value);
+      var specs       = specsFromLines(document.getElementById('edit-specs').value);
+
+      if (!name) { showToast('Product name is required', 'error'); return; }
+
+      if (id) {
+        var idx = products.findIndex(function(p) { return String(p.id) === String(id); });
+        if (idx !== -1) {
+          products[idx] = Object.assign({}, products[idx], { name, brand, category, type, price, badge, status, isTopSeller, stockText, stockStyle, estimatedDelivery, images, description, offers, specs });
+        }
+        showToast('Product updated', 'success');
+      } else {
+        var maxId = products.reduce(function(m,p) { return Math.max(m, p.id||0); }, 0);
+        products.push({ id: maxId + 1, name, brand, category, type, price, badge, status, isTopSeller, stockText, stockStyle, estimatedDelivery, images, description, offers, rating: 4.0, reviewsCount: 0, specs });
+        showToast('Product added', 'success');
+      }
+
+      saveProducts();
+      closeEditModal();
+      renderProducts();
+    }
+
+    // ── Delete ───────────────────────────────────────────────────────────
+    function confirmDelete(id) {
+      deleteTarget = id;
+      var p = products.find(function(p) { return p.id === id; });
+      document.getElementById('confirm-text').textContent = 'Are you sure you want to delete "' + (p ? p.name : 'this product') + '"? This action cannot be undone.';
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      deleteTarget = null;
+    }
+
+    function executeDelete() {
+      if (deleteTarget === null) return;
+      products = products.filter(function(p) { return p.id !== deleteTarget; });
+      saveProducts();
+      closeConfirm();
+      renderProducts();
+      showToast('Product deleted', 'success');
+    }
+
+    // ── Homepage ─────────────────────────────────────────────────────────
+    function renderHomepage() {
+      var hp = homepageSettings;
+      var setImg = function(inputId, previewId, defaultUrl) {
+        var url = hp[inputId] || defaultUrl;
+        document.getElementById(inputId).value = url;
+        document.getElementById(previewId).src  = url;
+      };
+
+      // Hero
+      var heroUrl = (hp.hero) || DEFAULT_IMGS.hero;
+      document.getElementById('hp-hero-url').value   = heroUrl;
+      document.getElementById('hp-hero-preview').src = heroUrl;
+
+      // Collections
+      ['men','women','kids','smart'].forEach(function(k) {
+        var url = (hp.collections && hp.collections[k]) || DEFAULT_IMGS.collections[k];
+        document.getElementById('hp-col-' + k + '-url').value   = url;
+        document.getElementById('hp-col-' + k + '-preview').src = url;
+      });
+
+      // Masonry
+      ['men','women','kids','smart','luxury','classic','sports'].forEach(function(k) {
+        var url = (hp.masonry && hp.masonry[k]) || DEFAULT_IMGS.masonry[k];
+        document.getElementById('hp-mas-' + k + '-url').value   = url;
+        document.getElementById('hp-mas-' + k + '-preview').src = url;
+      });
+    }
+
+    function livePreview(inputId, previewId) {
+      var url = document.getElementById(inputId).value.trim();
+      if (url) document.getElementById(previewId).src = url;
+    }
+
+    function switchHpTab(tab, el) {
+      document.querySelectorAll('.section-tab').forEach(function(t) { t.classList.remove('active'); });
+      el.classList.add('active');
+      ['hero','collections','masonry'].forEach(function(t) {
+        var el2 = document.getElementById('hptab-' + t);
+        if (el2) el2.classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function saveHomepageSettings() {
+      homepageSettings.hero = document.getElementById('hp-hero-url').value.trim();
+      homepageSettings.collections = {};
+      ['men','women','kids','smart'].forEach(function(k) {
+        homepageSettings.collections[k] = document.getElementById('hp-col-' + k + '-url').value.trim();
+      });
+      homepageSettings.masonry = {};
+      ['men','women','kids','smart','luxury','classic','sports'].forEach(function(k) {
+        homepageSettings.masonry[k] = document.getElementById('hp-mas-' + k + '-url').value.trim();
+      });
+      saveHomepage();
+      showToast('Homepage images saved!', 'success');
+    }
+
+    function resetHomepageSection() {
+      if (!confirm('Reset all homepage images to defaults?')) return;
+      homepageSettings = {};
+      saveHomepage();
+      renderHomepage();
+      showToast('Reset to defaults', 'success');
+    }
+
+    // ── Analytics ────────────────────────────────────────────────────────
+    function renderAnalytics() {
+      loadData();
+      var allA = Object.values(analytics);
+      var totalViews  = allA.reduce(function(s,a) { return s + (a.views||0); }, 0);
+      var totalClicks = allA.reduce(function(s,a) { return s + (a.clicks||0); }, 0);
+      var totalTime   = allA.reduce(function(s,a) { return s + (a.totalTime||0); }, 0);
+
+      document.getElementById('ana-views').textContent  = totalViews;
+      document.getElementById('ana-clicks').textContent = totalClicks;
+      document.getElementById('ana-time').textContent   = fmtDuration(totalTime);
+
+      var rows = Object.entries(analytics).map(function(entry) {
+        var id = entry[0], data = entry[1];
+        var prod = products.find(function(p) { return String(p.id) === String(id); });
+        return Object.assign({ id: id, name: prod ? prod.name : 'Unknown #' + id }, data);
+      }).sort(function(a,b) { return (b.views||0) - (a.views||0); });
+
+      var tbody = document.getElementById('analytics-tbody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:5rem"><div class="empty-state" style="padding:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg><p>No analytics data yet</p><small>Browse gallery.html or index.html to generate tracking data</small></div></td></tr>';
+        return;
+      }
+
+      var maxV = rows.reduce(function(m,r) { return Math.max(m, r.views||0); }, 1);
+      tbody.innerHTML = rows.map(function(r) {
+        var views   = r.views || 0;
+        var clicks  = r.clicks || 0;
+        var totMs   = r.totalTime || 0;
+        var avgMs   = views > 0 ? Math.round(totMs / views) : 0;
+        var barW    = Math.max(4, Math.round((views / maxV) * 80));
+        return '<tr>' +
+          '<td style="font-weight:600">' + r.name + '</td>' +
+          '<td><div style="display:flex;align-items:center;gap:1rem"><div class="time-bar" style="width:' + barW + 'px"></div><span>' + views + '</span></div></td>' +
+          '<td>' + fmtDuration(totMs) + '</td>' +
+          '<td>' + clicks + '</td>' +
+          '<td>' + fmtDuration(avgMs) + '</td>' +
+          '<td style="color:var(--text-muted)">' + (r.lastSeen ? fmtAgo(r.lastSeen) : '—') + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function clearAnalytics() {
+      if (!confirm('Clear ALL analytics data? This cannot be undone.')) return;
+      localStorage.removeItem(ANALYTICS_KEY);
+      analytics = {};
+      renderAnalytics();
+      renderDashboard();
+      showToast('Analytics cleared', 'success');
+    }
+
+    // ── Toast ─────────────────────────────────────────────────────────────
+    function showToast(msg, type) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast toast-' + (type || 'success');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.add('hidden'); }, 3200);
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+    function fmtDuration(ms) {
+      if (!ms || ms <= 0) return '—';
+      var s = Math.floor(ms / 1000);
+      if (s < 60) return s + 's';
+      var m = Math.floor(s / 60), rs = s % 60;
+      if (m < 60) return m + 'm ' + rs + 's';
+      var h = Math.floor(m / 60), rm = m % 60;
+      return h + 'h ' + rm + 'm';
+    }
+
+    function fmtAgo(ts) {
+      var d = Date.now() - ts;
+      if (d < 60000)    return 'just now';
+      if (d < 3600000)  return Math.floor(d/60000) + 'm ago';
+      if (d < 86400000) return Math.floor(d/3600000) + 'h ago';
+      return Math.floor(d/86400000) + 'd ago';
+    }
+
+    // ── Keyboard shortcuts ────────────────────────────────────────────────
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeEditModal();
+        closeConfirm();
+      }
+    });
+
+    // ── Start ─────────────────────────────────────────────────────────────
+    boot();
+  </script>
+</body>
+</html>
