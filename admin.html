@@ -490,9 +490,10 @@
         </div>
         <div class="form-group">
           <label class="form-label">Product Images</label>
-          <textarea class="form-textarea" id="edit-images" rows="4" placeholder="One URL per line&#10;https://images.unsplash.com/…&#10;https://images.unsplash.com/…"></textarea>
+          <textarea class="hidden" id="edit-images"></textarea>
           <label class="image-upload-btn">Choose product images<input type="file" accept="image/png,image/jpeg,image/webp" multiple onchange="uploadProductImages(this)"></label>
-          <div class="form-hint">Choose PNG, JPG, or WebP files, or enter one URL per line. Images are optimized to a maximum 4K; the first image is the main display image.</div>
+          <button type="button" class="image-clear-btn" onclick="clearProductImages()">Remove selected images</button>
+          <div class="form-hint" id="product-image-status">Choose PNG, JPG, or WebP images. They are optimized up to 4K; the first image is the main display image.</div>
         </div>
         <div class="form-group">
           <label class="form-label">Description</label>
@@ -845,6 +846,7 @@
       document.getElementById('edit-stock-style').value   = p ? (p.stockStyle || 'in-stock') : 'in-stock';
       document.getElementById('edit-delivery').value      = p ? (p.estimatedDelivery || '') : '';
       document.getElementById('edit-images').value        = p ? (p.images || []).join('\n') : '';
+      updateProductImageStatus();
       document.getElementById('edit-description').value   = p ? (p.description || '') : '';
       document.getElementById('edit-offers').value        = p ? linesFromOffers(p.offers) : '';
       document.getElementById('edit-specs').value         = p ? linesFromSpecs(p.specs) : '';
@@ -1006,11 +1008,25 @@
         var existing = field.value.trim();
         field.value = (existing ? existing + '\n' : '') + images.join('\n');
         fileInput.value = '';
+        updateProductImageStatus();
         showToast(images.length + ' image' + (images.length === 1 ? '' : 's') + ' ready to save.', 'success');
       }).catch(function(error) {
         fileInput.value = '';
         showToast(error.message, 'error');
       });
+    }
+
+    function clearProductImages() {
+      document.getElementById('edit-images').value = '';
+      updateProductImageStatus();
+    }
+
+    function updateProductImageStatus() {
+      var images = document.getElementById('edit-images').value.split('\n').filter(Boolean);
+      var status = document.getElementById('product-image-status');
+      if (status) status.textContent = images.length
+        ? images.length + ' image' + (images.length === 1 ? '' : 's') + ' selected. The first image is the main display image.'
+        : 'Choose PNG, JPG, or WebP images. They are optimized up to 4K; the first image is the main display image.';
     }
 
     function switchHpTab(tab, el) {
