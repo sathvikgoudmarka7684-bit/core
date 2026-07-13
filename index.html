@@ -665,14 +665,20 @@
   </a>
 
   <!-- Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="core-store.js"></script>
   <script src="main.js"></script>
   <script src="tracker.js"></script>
 
   <!-- Homepage Image Overrides (set by Admin Panel) -->
   <script>
-    (function () {
+    (async function () {
       try {
-        var hp = JSON.parse(localStorage.getItem('core_homepage') || '{}');
+        if (window.CoreStore && CoreStore.enabled) await CoreStore.ready;
+        var hp = (window.CoreStore && CoreStore.enabled)
+          ? (window.coreHomepageSettings || {})
+          : JSON.parse(localStorage.getItem('core_homepage') || '{}');
         if (!hp || Object.keys(hp).length === 0) return;
 
         // Hero background

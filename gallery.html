@@ -315,11 +315,17 @@
 
   <!-- JavaScript and Shared Product DB -->
   <script src="products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="core-store.js"></script>
   <script src="main.js"></script>
   <script src="tracker.js"></script>
   <script>
     // Catalog Filtering Logic
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.CoreStore && CoreStore.enabled) {
+        try { await CoreStore.ready; } catch (error) { console.warn('Could not load shared products.', error); }
+      }
       const container = document.getElementById('productsContainer');
       const resultsCount = document.getElementById('resultsCount');
       const breadcrumbCat = document.getElementById('breadcrumb-category');
@@ -471,7 +477,10 @@
     }
     
     // Check if query in URL and filter
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.CoreStore && CoreStore.enabled) {
+        try { await CoreStore.ready; } catch (error) { console.warn('Could not load shared products.', error); }
+      }
       const params = new URLSearchParams(window.location.search);
       const q = params.get('q');
       if (q) {

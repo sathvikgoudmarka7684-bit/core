@@ -16,6 +16,8 @@ export default defineConfig({
         products: resolve(__dirname, 'products.js'),
         main: resolve(__dirname, 'main.js'),
         tracker: resolve(__dirname, 'tracker.js'),
+        'supabase-config': resolve(__dirname, 'supabase-config.js'),
+        'core-store': resolve(__dirname, 'core-store.js'),
       },
       output: {
         entryFileNames: '[name].js',

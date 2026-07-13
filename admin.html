@@ -18,6 +18,10 @@
       <div class="login-subtitle">Admin Panel</div>
       <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
         <div class="form-group">
+          <label class="form-label" for="login-email">Admin email</label>
+          <input class="form-input" type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
           <label class="form-label" for="login-pw">Password</label>
           <input class="form-input" type="password" id="login-pw" placeholder="Enter admin password" autocomplete="current-password" required>
           <div class="login-error" id="login-error">Incorrect password. Please try again.</div>
@@ -542,6 +546,9 @@
 
   <!-- Load products database -->
   <script src="products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="core-store.js"></script>
 
   <!-- ════════════════════════════════════════════════════════
        ADMIN JAVASCRIPT
@@ -552,7 +559,7 @@
     const ANALYTICS_KEY = 'core_analytics';
     const HOMEPAGE_KEY  = 'core_homepage';
     const SESSION_KEY   = 'core_admin_session';
-    const ADMIN_PWD     = 'sai123';
+    const ADMIN_PWD     = 'sai123'; // Used only until Supabase is configured.
 
     const DEFAULT_IMGS = {
       hero: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1400&auto=format&fit=crop',
@@ -590,10 +597,23 @@
     }
 
     // ── Auth ────────────────────────────────────────────────────────────
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const pw = document.getElementById('login-pw').value;
+      const email = document.getElementById('login-email').value.trim();
       const err = document.getElementById('login-error');
+      if (window.CoreStore && CoreStore.enabled) {
+        const result = await CoreStore.signIn(email, pw);
+        if (!result.error) {
+          sessionStorage.setItem(SESSION_KEY, 'true');
+          document.getElementById('login-screen').classList.add('hidden');
+          showAdmin();
+          return;
+        }
+        err.textContent = 'Incorrect email or password. Please try again.';
+        err.classList.add('show');
+        return;
+      }
       if (pw === ADMIN_PWD) {
         sessionStorage.setItem(SESSION_KEY, 'true');
         document.getElementById('login-screen').classList.add('hidden');
@@ -610,7 +630,11 @@
       location.reload();
     }
 
-    function showAdmin() {
+    async function showAdmin() {
+      if (window.CoreStore && CoreStore.enabled) {
+        try { await CoreStore.ready; }
+        catch (error) { alert('Could not load shared store data: ' + error.message); }
+      }
       loadData();
       document.getElementById('admin-app').classList.remove('hidden');
       navigateTo('dashboard');
@@ -618,6 +642,23 @@
 
     // ── Data ─────────────────────────────────────────────────────────────
     function loadData() {
+      if (window.CoreStore && CoreStore.enabled) {
+        if (!CoreStore.hasRemoteStore()) {
+          try {
+            var localProducts = JSON.parse(localStorage.getItem(PRODUCTS_KEY) || 'null');
+            var localHomepage = JSON.parse(localStorage.getItem(HOMEPAGE_KEY) || 'null');
+            products = localProducts || window.coreProducts || [];
+            homepageSettings = localHomepage || {};
+            window.coreProducts = products;
+          } catch (e) {
+            products = window.coreProducts || [];
+            homepageSettings = {};
+          }
+        } else {
+          products = window.coreProducts || [];
+          homepageSettings = window.coreHomepageSettings || {};
+        }
+      } else {
       try {
         const saved = localStorage.getItem(PRODUCTS_KEY);
         if (saved) {
@@ -630,17 +671,23 @@
         }
       } catch(e) { products = []; }
 
+      }
+
       try {
         analytics = JSON.parse(localStorage.getItem(ANALYTICS_KEY) || '{}');
       } catch(e) { analytics = {}; }
 
-      try {
+      if (!(window.CoreStore && CoreStore.enabled)) try {
         homepageSettings = JSON.parse(localStorage.getItem(HOMEPAGE_KEY) || '{}');
       } catch(e) { homepageSettings = {}; }
     }
 
-    function saveProducts() {
+    async function saveProducts() {
       try {
+        if (window.CoreStore && CoreStore.enabled) {
+          await CoreStore.saveProducts(products);
+          return true;
+        }
         localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
         return true;
       } catch (e) {
@@ -649,8 +696,12 @@
       }
     }
 
-    function saveHomepage() {
+    async function saveHomepage() {
       try {
+        if (window.CoreStore && CoreStore.enabled) {
+          await CoreStore.saveHomepage(homepageSettings);
+          return true;
+        }
         localStorage.setItem(HOMEPAGE_KEY, JSON.stringify(homepageSettings));
         return true;
       } catch (e) {
@@ -863,7 +914,7 @@
       if (e.target === e.currentTarget) closeEditModal();
     }
 
-    function saveProduct() {
+    async function saveProduct() {
       var id          = document.getElementById('edit-id').value;
       var name        = document.getElementById('edit-name').value.trim();
       var brand       = document.getElementById('edit-brand').value.trim();
@@ -895,7 +946,7 @@
         showToast('Product added', 'success');
       }
 
-      if (!saveProducts()) return;
+      if (!(await saveProducts())) return;
       closeEditModal();
       renderProducts();
     }
@@ -976,7 +1027,14 @@
             canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
             canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
             canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/webp', 0.9));
+            if (window.CoreStore && CoreStore.enabled) {
+              canvas.toBlob(function(blob) {
+                if (!blob) { reject(new Error('The image could not be optimized.')); return; }
+                CoreStore.uploadImage(blob).then(resolve).catch(reject);
+              }, 'image/webp', 0.9);
+            } else {
+              resolve(canvas.toDataURL('image/webp', 0.9));
+            }
           };
           image.src = reader.result;
         };
@@ -1038,7 +1096,7 @@
       });
     }
 
-    function saveHomepageSettings() {
+    async function saveHomepageSettings() {
       homepageSettings.hero = document.getElementById('hp-hero-url').value.trim();
       homepageSettings.collections = {};
       ['men','women','kids','smart'].forEach(function(k) {
@@ -1048,13 +1106,13 @@
       ['men','women','kids','smart','luxury','classic','sports'].forEach(function(k) {
         homepageSettings.masonry[k] = document.getElementById('hp-mas-' + k + '-url').value.trim();
       });
-      if (saveHomepage()) showToast('Homepage images saved!', 'success');
+      if (await saveHomepage()) showToast('Homepage images saved!', 'success');
     }
 
-    function resetHomepageSection() {
+    async function resetHomepageSection() {
       if (!confirm('Reset all homepage images to defaults?')) return;
       homepageSettings = {};
-      saveHomepage();
+      await saveHomepage();
       renderHomepage();
       showToast('Reset to defaults', 'success');
     }
