@@ -265,7 +265,7 @@
       if (window.CoreStore && CoreStore.enabled) {
         try { await CoreStore.ready; } catch (error) { console.warn('Could not load shared products.', error); }
       }
-      if (window.CoreStore) CoreStore.applyWhatsAppNumber();
+      if (window.CoreStore) CoreStore.applyContactSettings();
       // Decode watch ID from URL
       const params = new URLSearchParams(window.location.search);
       const watchId = parseInt(params.get('id'), 10);

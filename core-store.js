@@ -22,6 +22,28 @@
     return number;
   }
 
+  function applyContactSettings() {
+    applyWhatsAppNumber();
+    var settings = window.coreHomepageSettings || cachedHomepage || {};
+    var email = settings.contactEmail || 'hello@core.watch';
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(link) {
+      link.href = 'mailto:' + email;
+      link.textContent = email;
+    });
+    [
+      ['Instagram', settings.instagramUrl],
+      ['Facebook', settings.facebookUrl],
+      ['YouTube', settings.youtubeUrl]
+    ].forEach(function(entry) {
+      if (!entry[1]) return;
+      document.querySelectorAll('a[aria-label="' + entry[0] + '"]').forEach(function(link) {
+        link.href = entry[1];
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+    });
+  }
+
   async function load() {
     if (!client) return { products: window.coreProducts || [], homepage: {} };
     var result = await client.from('storefront').select('products, homepage').eq('id', 1).maybeSingle();
@@ -75,6 +97,7 @@
     uploadImage: uploadImage,
     signIn: signIn,
     getWhatsAppNumber: getWhatsAppNumber,
-    applyWhatsAppNumber: applyWhatsAppNumber
+    applyWhatsAppNumber: applyWhatsAppNumber,
+    applyContactSettings: applyContactSettings
   };
 }());

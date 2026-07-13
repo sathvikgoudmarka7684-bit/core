@@ -361,6 +361,22 @@
                     <input class="form-input" type="tel" id="hp-whatsapp-number" placeholder="e.g. 919876543210">
                     <div class="form-hint">Enter country code and number, with digits only. This updates every WhatsApp button and contact link on the website.</div>
                   </div>
+                  <div class="form-group" style="margin-top:2rem">
+                    <label class="form-label" for="hp-contact-email">Contact email</label>
+                    <input class="form-input" type="email" id="hp-contact-email" placeholder="hello@example.com">
+                  </div>
+                  <div class="form-group" style="margin-top:2rem">
+                    <label class="form-label" for="hp-instagram-url">Instagram link</label>
+                    <input class="form-input" type="url" id="hp-instagram-url" placeholder="https://instagram.com/youraccount">
+                  </div>
+                  <div class="form-group" style="margin-top:2rem">
+                    <label class="form-label" for="hp-facebook-url">Facebook link</label>
+                    <input class="form-input" type="url" id="hp-facebook-url" placeholder="https://facebook.com/yourpage">
+                  </div>
+                  <div class="form-group" style="margin-top:2rem;margin-bottom:0">
+                    <label class="form-label" for="hp-youtube-url">YouTube link</label>
+                    <input class="form-input" type="url" id="hp-youtube-url" placeholder="https://youtube.com/@yourchannel">
+                  </div>
                 </div>
               </div>
             </div>
@@ -1008,6 +1024,10 @@
       document.getElementById('hp-hero-url').value   = heroUrl;
       document.getElementById('hp-hero-preview').src = heroUrl;
       document.getElementById('hp-whatsapp-number').value = hp.whatsappNumber || (window.CoreStore ? CoreStore.getWhatsAppNumber() : '918639573693');
+      document.getElementById('hp-contact-email').value = hp.contactEmail || 'hello@core.watch';
+      document.getElementById('hp-instagram-url').value = hp.instagramUrl || '';
+      document.getElementById('hp-facebook-url').value = hp.facebookUrl || '';
+      document.getElementById('hp-youtube-url').value = hp.youtubeUrl || '';
 
       // Collections
       ['men','women','kids','smart'].forEach(function(k) {
@@ -1121,6 +1141,10 @@
       if (!whatsappNumber) { showToast('Enter a WhatsApp number with country code.', 'error'); return; }
       homepageSettings.hero = document.getElementById('hp-hero-url').value.trim();
       homepageSettings.whatsappNumber = whatsappNumber;
+      homepageSettings.contactEmail = document.getElementById('hp-contact-email').value.trim();
+      homepageSettings.instagramUrl = document.getElementById('hp-instagram-url').value.trim();
+      homepageSettings.facebookUrl = document.getElementById('hp-facebook-url').value.trim();
+      homepageSettings.youtubeUrl = document.getElementById('hp-youtube-url').value.trim();
       homepageSettings.collections = {};
       ['men','women','kids','smart'].forEach(function(k) {
         homepageSettings.collections[k] = document.getElementById('hp-col-' + k + '-url').value.trim();

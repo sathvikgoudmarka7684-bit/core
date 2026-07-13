@@ -676,7 +676,7 @@
     (async function () {
       try {
         if (window.CoreStore && CoreStore.enabled) await CoreStore.ready;
-        if (window.CoreStore) CoreStore.applyWhatsAppNumber();
+        if (window.CoreStore) CoreStore.applyContactSettings();
         var hp = (window.CoreStore && CoreStore.enabled)
           ? (window.coreHomepageSettings || {})
           : JSON.parse(localStorage.getItem('core_homepage') || '{}');
