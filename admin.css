@@ -669,6 +669,24 @@ body {
 .image-url-input:focus { border-color: var(--gold); }
 .image-url-input::placeholder { color: var(--text-muted); }
 
+.image-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.9rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-xs);
+  background: var(--gold-glow);
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.image-upload-btn:hover { background: rgba(201, 169, 110, 0.24); border-color: var(--gold); }
+.image-upload-btn input { display: none; }
+
 /* ══════════════════════════════════════════════════════════════
    ANALYTICS
 ══════════════════════════════════════════════════════════════ */
