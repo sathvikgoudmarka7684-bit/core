@@ -31,10 +31,10 @@ http://127.0.0.1:5173/
 
 ## Admin Access
 
-Default admin password:
+Admin password:
 
 ```text
-admin123
+sai123
 ```
 
 In the admin panel you can:
