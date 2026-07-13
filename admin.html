@@ -234,6 +234,7 @@
             <button class="section-tab active" data-hptab="hero" onclick="switchHpTab('hero', this)">Hero</button>
             <button class="section-tab" data-hptab="collections" onclick="switchHpTab('collections', this)">Collections</button>
             <button class="section-tab" data-hptab="masonry" onclick="switchHpTab('masonry', this)">Grid</button>
+            <button class="section-tab" data-hptab="contact" onclick="switchHpTab('contact', this)">Contact</button>
           </div>
 
           <!-- Hero Tab -->
@@ -341,6 +342,24 @@
                     <img id="hp-mas-sports-preview" class="image-preview" src="" alt="">
                     <input class="image-url-input" type="url" id="hp-mas-sports-url" placeholder="https://…" oninput="livePreview('hp-mas-sports-url','hp-mas-sports-preview')">
                     <label class="image-upload-btn">Choose image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="uploadImage(this,'hp-mas-sports-url','hp-mas-sports-preview')"></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Tab -->
+          <div id="hptab-contact" class="hidden">
+            <div class="section-card">
+              <div class="section-card-header">
+                <span class="section-card-title">WhatsApp Contact</span>
+              </div>
+              <div class="section-card-body">
+                <div style="max-width:500px">
+                  <div class="form-group" style="margin-bottom:0">
+                    <label class="form-label" for="hp-whatsapp-number">WhatsApp number</label>
+                    <input class="form-input" type="tel" id="hp-whatsapp-number" placeholder="e.g. 919876543210">
+                    <div class="form-hint">Enter country code and number, with digits only. This updates every WhatsApp button and contact link on the website.</div>
                   </div>
                 </div>
               </div>
@@ -966,10 +985,10 @@
       deleteTarget = null;
     }
 
-    function executeDelete() {
+    async function executeDelete() {
       if (deleteTarget === null) return;
       products = products.filter(function(p) { return p.id !== deleteTarget; });
-      saveProducts();
+      if (!(await saveProducts())) return;
       closeConfirm();
       renderProducts();
       showToast('Product deleted', 'success');
@@ -988,6 +1007,7 @@
       var heroUrl = (hp.hero) || DEFAULT_IMGS.hero;
       document.getElementById('hp-hero-url').value   = heroUrl;
       document.getElementById('hp-hero-preview').src = heroUrl;
+      document.getElementById('hp-whatsapp-number').value = hp.whatsappNumber || (window.CoreStore ? CoreStore.getWhatsAppNumber() : '918639573693');
 
       // Collections
       ['men','women','kids','smart'].forEach(function(k) {
@@ -1090,14 +1110,17 @@
     function switchHpTab(tab, el) {
       document.querySelectorAll('.section-tab').forEach(function(t) { t.classList.remove('active'); });
       el.classList.add('active');
-      ['hero','collections','masonry'].forEach(function(t) {
+      ['hero','collections','masonry','contact'].forEach(function(t) {
         var el2 = document.getElementById('hptab-' + t);
         if (el2) el2.classList.toggle('hidden', t !== tab);
       });
     }
 
     async function saveHomepageSettings() {
+      var whatsappNumber = document.getElementById('hp-whatsapp-number').value.replace(/\D/g, '');
+      if (!whatsappNumber) { showToast('Enter a WhatsApp number with country code.', 'error'); return; }
       homepageSettings.hero = document.getElementById('hp-hero-url').value.trim();
+      homepageSettings.whatsappNumber = whatsappNumber;
       homepageSettings.collections = {};
       ['men','women','kids','smart'].forEach(function(k) {
         homepageSettings.collections[k] = document.getElementById('hp-col-' + k + '-url').value.trim();

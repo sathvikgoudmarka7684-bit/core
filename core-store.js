@@ -5,6 +5,22 @@
   var client = enabled ? window.supabase.createClient(config.url, config.publishableKey) : null;
   var cachedHomepage = {};
   var hasRemoteStore = false;
+  var defaultWhatsAppNumber = '918639573693';
+
+  function getWhatsAppNumber() {
+    return String(cachedHomepage.whatsappNumber || window.coreHomepageSettings && window.coreHomepageSettings.whatsappNumber || defaultWhatsAppNumber).replace(/\D/g, '');
+  }
+
+  function applyWhatsAppNumber() {
+    var number = getWhatsAppNumber();
+    var displayNumber = '+' + number.replace(/(\d{2})(\d{5})(\d+)/, '$1 $2 $3');
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(link) {
+      var text = link.textContent.trim();
+      link.href = 'https://wa.me/' + number;
+      if (/^[+\d\s-]+$/.test(text)) link.textContent = displayNumber;
+    });
+    return number;
+  }
 
   async function load() {
     if (!client) return { products: window.coreProducts || [], homepage: {} };
@@ -57,6 +73,8 @@
     saveProducts: saveProducts,
     saveHomepage: saveHomepage,
     uploadImage: uploadImage,
-    signIn: signIn
+    signIn: signIn,
+    getWhatsAppNumber: getWhatsAppNumber,
+    applyWhatsAppNumber: applyWhatsAppNumber
   };
 }());

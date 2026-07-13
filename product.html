@@ -265,6 +265,7 @@
       if (window.CoreStore && CoreStore.enabled) {
         try { await CoreStore.ready; } catch (error) { console.warn('Could not load shared products.', error); }
       }
+      if (window.CoreStore) CoreStore.applyWhatsAppNumber();
       // Decode watch ID from URL
       const params = new URLSearchParams(window.location.search);
       const watchId = parseInt(params.get('id'), 10);
@@ -398,7 +399,7 @@
       // WhatsApp Enquiry Redirect prefills
       // pre-filled message format
       const waMsg = `Hi, I am interested in inquiring about the ${product.brand} ${product.name} (ID: CORE-${product.id.toString().padStart(3, '0')}). Please let me know its availability and acquisition details.`;
-      const waURL = `https://wa.me/918639573693?text=${encodeURIComponent(waMsg)}`;
+      const waURL = `https://wa.me/${window.CoreStore ? CoreStore.getWhatsAppNumber() : '918639573693'}?text=${encodeURIComponent(waMsg)}`;
       document.getElementById('whatsappEnquiryBtn').href = waURL;
     });
   </script>
